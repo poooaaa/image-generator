@@ -1,0 +1,6 @@
+{
+  "name": "Hybrid Image Generator",
+  "description": "A high-performance AI text-to-image generator powered by multiple APIs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
