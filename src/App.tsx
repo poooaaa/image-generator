@@ -89,9 +89,8 @@ export default function App() {
         <section className="flex flex-col gap-3">
           <h2 className="text-3xl font-semibold tracking-tight text-white">Endpoints Ready</h2>
           <p className="text-[#9AA0A6] max-w-2xl leading-relaxed">
-            Sistem Aritek dan Magic Eraser telah diekstrak dan diisolasi menjadi endpoint API mandiri 
-            dengan konfigurasi CORS penuh. Anda dapat langsung menguji endpoint ini di bawah, atau 
-            menggunakan kode contoh untuk diimplementasikan ke dalam aplikasi web/Vercel Anda yang lain.
+            API generator ini telah dikonversi menjadi format Endpoint GET 
+            serta Vercel Serverless Functions. Jika Anda deploy project ini ke Vercel, folder <code className="bg-[#2D2D2D] px-1.5 py-0.5 rounded text-white">/api/generate</code> otomatis berubah menjadi backend terpisah (Serverless).
           </p>
         </section>
 
@@ -196,17 +195,18 @@ export default function App() {
               
               <div className="relative group mt-2">
                 <pre className="p-4 bg-[#111] border border-[#2D2D2D] rounded-lg overflow-x-auto text-xs font-mono text-[#D4D4D4] leading-relaxed">
-{`const generateAritek = async (prompt) => {
-  // Gunakan URL lengkap API server ini, BUKAN URL relatif
-  const API_URL = "https://ais-pre-u4q3p23lqr3gt67kojtwbn-469752920153.asia-east1.run.app";
+{`// 1. Panggil Endpoint Serverless Vercel Aritek
+const generateAritek = async (prompt) => {
+  // Jika sudah di Vercel, cukup ubah API_URL menjadi domain (contoh: https://my-app.vercel.app)
+  const API_URL = window.location.origin;
   
   const response = await fetch(\`\${API_URL}/api/generate/aritek?prompt=\${encodeURIComponent(prompt)}\`);
   
   const data = await response.json();
-  console.log(data.url); // Output: "https://text2video.aritek.app/..."
+  console.log("Image URL:", data.url); 
 };`}
                 </pre>
-                <button onClick={() => copyToClipboard(`const generateAritek = async (prompt) => {\n  const API_URL = "https://ais-pre-u4q3p23lqr3gt67kojtwbn-469752920153.asia-east1.run.app";\n  const response = await fetch(\`\${API_URL}/api/generate/aritek?prompt=\${encodeURIComponent(prompt)}\`);\n  \n  const data = await response.json();\n  console.log(data.url);\n};`, 'aritek')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={() => copyToClipboard(`const generateAritek = async (prompt) => {\n  const API_URL = window.location.origin;\n  const response = await fetch(\`\${API_URL}/api/generate/aritek?prompt=\${encodeURIComponent(prompt)}\`);\n  \n  const data = await response.json();\n  console.log(data.url);\n};`, 'aritek')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   {copiedStates['aritek'] ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-[#8AB4F8]" />}
                 </button>
               </div>
@@ -228,20 +228,21 @@ export default function App() {
               
               <div className="relative group mt-2">
                 <pre className="p-4 bg-[#111] border border-[#2D2D2D] rounded-lg overflow-x-auto text-xs font-mono text-[#D4D4D4] leading-relaxed">
-{`const generateMagicEraser = async (prompt) => {
-  // Gunakan URL API lengkap server AI Studio
-  const API_URL = "https://ais-pre-u4q3p23lqr3gt67kojtwbn-469752920153.asia-east1.run.app";
+{`// 2. Panggil Endpoint Serverless Vercel Magic Eraser
+const generateMagicEraser = async (prompt) => {
+  const API_URL = window.location.origin;
   
+  // Method otomatis GET
   const response = await fetch(\`\${API_URL}/api/generate/magic-eraser?prompt=\${encodeURIComponent(prompt)}\`);
   
-  // Mengkonversi raw buffer menjadi Object URL untuk ditampilkan
+  // Karena response berupa Blob File Gambar (image/png)
   const blob = await response.blob();
   const imageUrl = URL.createObjectURL(blob);
   
-  // imageUrl bisa dimasukkan ke state: <img src={imageUrl} />
+  // <img src={imageUrl} alt="Result" />
 };`}
                 </pre>
-                <button onClick={() => copyToClipboard(`const generateMagicEraser = async (prompt) => {\n  const API_URL = "https://ais-pre-u4q3p23lqr3gt67kojtwbn-469752920153.asia-east1.run.app";\n  const response = await fetch(\`\${API_URL}/api/generate/magic-eraser?prompt=\${encodeURIComponent(prompt)}\`);\n\n  const blob = await response.blob();\n  const imageUrl = URL.createObjectURL(blob);\n};`, 'me')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={() => copyToClipboard(`const generateMagicEraser = async (prompt) => {\n  const API_URL = window.location.origin;\n  const response = await fetch(\`\${API_URL}/api/generate/magic-eraser?prompt=\${encodeURIComponent(prompt)}\`);\n\n  const blob = await response.blob();\n  const imageUrl = URL.createObjectURL(blob);\n};`, 'me')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   {copiedStates['me'] ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-[#8AB4F8]" />}
                 </button>
               </div>
