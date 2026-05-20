@@ -197,13 +197,16 @@ export default function App() {
               <div className="relative group mt-2">
                 <pre className="p-4 bg-[#111] border border-[#2D2D2D] rounded-lg overflow-x-auto text-xs font-mono text-[#D4D4D4] leading-relaxed">
 {`const generateAritek = async (prompt) => {
-  const response = await fetch(\`/api/generate/aritek?prompt=\${encodeURIComponent(prompt)}\`);
+  // Gunakan URL lengkap API server ini, BUKAN URL relatif
+  const API_URL = "https://ais-pre-u4q3p23lqr3gt67kojtwbn-469752920153.asia-east1.run.app";
+  
+  const response = await fetch(\`\${API_URL}/api/generate/aritek?prompt=\${encodeURIComponent(prompt)}\`);
   
   const data = await response.json();
   console.log(data.url); // Output: "https://text2video.aritek.app/..."
 };`}
                 </pre>
-                <button onClick={() => copyToClipboard(`const generateAritek = async (prompt) => {\n  const response = await fetch(\`/api/generate/aritek?prompt=\${encodeURIComponent(prompt)}\`);\n  \n  const data = await response.json();\n  console.log(data.url);\n};`, 'aritek')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={() => copyToClipboard(`const generateAritek = async (prompt) => {\n  const API_URL = "https://ais-pre-u4q3p23lqr3gt67kojtwbn-469752920153.asia-east1.run.app";\n  const response = await fetch(\`\${API_URL}/api/generate/aritek?prompt=\${encodeURIComponent(prompt)}\`);\n  \n  const data = await response.json();\n  console.log(data.url);\n};`, 'aritek')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   {copiedStates['aritek'] ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-[#8AB4F8]" />}
                 </button>
               </div>
@@ -226,7 +229,10 @@ export default function App() {
               <div className="relative group mt-2">
                 <pre className="p-4 bg-[#111] border border-[#2D2D2D] rounded-lg overflow-x-auto text-xs font-mono text-[#D4D4D4] leading-relaxed">
 {`const generateMagicEraser = async (prompt) => {
-  const response = await fetch(\`/api/generate/magic-eraser?prompt=\${encodeURIComponent(prompt)}\`);
+  // Gunakan URL API lengkap server AI Studio
+  const API_URL = "https://ais-pre-u4q3p23lqr3gt67kojtwbn-469752920153.asia-east1.run.app";
+  
+  const response = await fetch(\`\${API_URL}/api/generate/magic-eraser?prompt=\${encodeURIComponent(prompt)}\`);
   
   // Mengkonversi raw buffer menjadi Object URL untuk ditampilkan
   const blob = await response.blob();
@@ -235,7 +241,7 @@ export default function App() {
   // imageUrl bisa dimasukkan ke state: <img src={imageUrl} />
 };`}
                 </pre>
-                <button onClick={() => copyToClipboard(`const generateMagicEraser = async (prompt) => {\n  const response = await fetch(\`/api/generate/magic-eraser?prompt=\${encodeURIComponent(prompt)}\`);\n\n  const blob = await response.blob();\n  const imageUrl = URL.createObjectURL(blob);\n};`, 'me')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={() => copyToClipboard(`const generateMagicEraser = async (prompt) => {\n  const API_URL = "https://ais-pre-u4q3p23lqr3gt67kojtwbn-469752920153.asia-east1.run.app";\n  const response = await fetch(\`\${API_URL}/api/generate/magic-eraser?prompt=\${encodeURIComponent(prompt)}\`);\n\n  const blob = await response.blob();\n  const imageUrl = URL.createObjectURL(blob);\n};`, 'me')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   {copiedStates['me'] ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-[#8AB4F8]" />}
                 </button>
               </div>
