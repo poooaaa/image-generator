@@ -33,11 +33,7 @@ export default function App() {
     try {
       setImages(prev => prev.map(img => img.id === id ? { ...img, status: 'loading' } : img));
       
-      let res = await fetch(`/api/generate/${source}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: p })
-      });
+      let res = await fetch(`/api/generate/${source}?prompt=${encodeURIComponent(p)}`);
       
       if (!res.ok) throw new Error('API Request Failed');
       
@@ -190,10 +186,10 @@ export default function App() {
                     Aritek mengembalikan response berupa JSON yang berisi URL gambar. Endpoint ini mengabstraksi token generator Aritek.
                   </p>
                   <p className="text-sm text-blue-300 flex border-t border-blue-500/20 pt-2 font-medium">
-                    ⚠️ Cara Mengirim Prompt (Format POST JSON):
+                    ✅ Cara Mengirim Prompt (Format GET Parameter):
                   </p>
                   <p className="text-sm text-blue-300/90 leading-relaxed">
-                    Jangan menggunakan parameter URL seperti <code className="bg-blue-500/20 px-1 py-0.5 rounded">?q=makan</code>. Karena ini adalah <code className="bg-blue-500/20 px-1 py-0.5 rounded">POST</code> request, Anda wajib mengirimkannya dalam bentuk <strong className="text-blue-200">JSON Body</strong> dengan key <code className="bg-blue-500/20 px-1 py-0.5 rounded font-mono">"prompt"</code>.
+                    Karena menggunakan endpoint <code className="bg-blue-500/20 px-1 py-0.5 rounded">GET</code>, Anda wajib mengirimkan prompt dalam bentuk query parameter di URL, misalnya seperti ini: <code className="bg-blue-500/20 px-1 py-0.5 rounded font-mono">?prompt=mobil</code>.
                   </p>
                 </div>
               </div>
@@ -201,17 +197,13 @@ export default function App() {
               <div className="relative group mt-2">
                 <pre className="p-4 bg-[#111] border border-[#2D2D2D] rounded-lg overflow-x-auto text-xs font-mono text-[#D4D4D4] leading-relaxed">
 {`const generateAritek = async (prompt) => {
-  const response = await fetch('/api/generate/aritek', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt })
-  });
+  const response = await fetch(\`/api/generate/aritek?prompt=\${encodeURIComponent(prompt)}\`);
   
   const data = await response.json();
   console.log(data.url); // Output: "https://text2video.aritek.app/..."
 };`}
                 </pre>
-                <button onClick={() => copyToClipboard(`const generateAritek = async (prompt) => {\n  const response = await fetch('/api/generate/aritek', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ prompt })\n  });\n  \n  const data = await response.json();\n  console.log(data.url);\n};`, 'aritek')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={() => copyToClipboard(`const generateAritek = async (prompt) => {\n  const response = await fetch(\`/api/generate/aritek?prompt=\${encodeURIComponent(prompt)}\`);\n  \n  const data = await response.json();\n  console.log(data.url);\n};`, 'aritek')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   {copiedStates['aritek'] ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-[#8AB4F8]" />}
                 </button>
               </div>
@@ -234,11 +226,7 @@ export default function App() {
               <div className="relative group mt-2">
                 <pre className="p-4 bg-[#111] border border-[#2D2D2D] rounded-lg overflow-x-auto text-xs font-mono text-[#D4D4D4] leading-relaxed">
 {`const generateMagicEraser = async (prompt) => {
-  const response = await fetch('/api/generate/magic-eraser', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt })
-  });
+  const response = await fetch(\`/api/generate/magic-eraser?prompt=\${encodeURIComponent(prompt)}\`);
   
   // Mengkonversi raw buffer menjadi Object URL untuk ditampilkan
   const blob = await response.blob();
@@ -247,7 +235,7 @@ export default function App() {
   // imageUrl bisa dimasukkan ke state: <img src={imageUrl} />
 };`}
                 </pre>
-                <button onClick={() => copyToClipboard(`const generateMagicEraser = async (prompt) => {\n  const response = await fetch('/api/generate/magic-eraser', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ prompt })\n  });\n\n  const blob = await response.blob();\n  const imageUrl = URL.createObjectURL(blob);\n};`, 'me')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button onClick={() => copyToClipboard(`const generateMagicEraser = async (prompt) => {\n  const response = await fetch(\`/api/generate/magic-eraser?prompt=\${encodeURIComponent(prompt)}\`);\n\n  const blob = await response.blob();\n  const imageUrl = URL.createObjectURL(blob);\n};`, 'me')} className="absolute top-3 right-3 p-2 bg-[#222] hover:bg-[#333] border border-[#3C4043] rounded mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   {copiedStates['me'] ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-[#8AB4F8]" />}
                 </button>
               </div>

@@ -30,10 +30,10 @@ async function startServer() {
   }
   const aritekToken = dec(cipher, shiftValue);
 
-  app.post('/api/generate/aritek', async (req, res) => {
+  app.get('/api/generate/aritek', async (req, res) => {
       try {
-          const { prompt } = req.body;
-          if (!prompt) return res.status(400).json({ error: "Missing prompt" });
+          const prompt = req.query.prompt as string;
+          if (!prompt) return res.status(400).json({ error: "Missing prompt query parameter" });
           
           const fd = new FormData();
           fd.append('prompt', prompt + " --seed " + Math.floor(Math.random()*99999));
@@ -57,10 +57,10 @@ async function startServer() {
   });
 
   // 2. Magic Eraser Architecture
-  app.post('/api/generate/magic-eraser', async (req, res) => {
+  app.get('/api/generate/magic-eraser', async (req, res) => {
       try {
-          const { prompt } = req.body;
-          if (!prompt) return res.status(400).json({ error: "Missing prompt" });
+          const prompt = req.query.prompt as string;
+          if (!prompt) return res.status(400).json({ error: "Missing prompt query parameter" });
           
           const params = new URLSearchParams({
               size: '1024x1024',
